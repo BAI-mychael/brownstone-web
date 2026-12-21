@@ -90,11 +90,13 @@ export default function Home() {
     <div className="min-h-screen bg-neutral-50 font-sans text-neutral-700">
 
       {/* ── NAVIGATION ── */}
-      <nav className="flex justify-between items-center px-8 py-10 max-w-7xl mx-auto">
+      <nav className="flex justify-between items-center px-8 py-6 max-w-7xl mx-auto">
         <div className="flex items-center">
-          <span className="text-2xl font-bold tracking-tight text-neutral-900">
-            BROWNSTONE AI
-          </span>
+          <img
+            src="/brownstone-banner.png"
+            alt="Brownstone AI & Infrastructure LLC"
+            className="block h-auto w-56 sm:w-64 lg:w-72"
+          />
         </div>
         <div className="hidden md:flex space-x-8 text-xs font-bold uppercase tracking-[0.3em] text-neutral-500">
           <a href="#solutions" className="hover:text-neutral-900 transition">
