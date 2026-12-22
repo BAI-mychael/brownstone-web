@@ -1,0 +1,25 @@
+name = "brownstone-web"
+main = ".open-next/worker.js"
+compatibility_date = "2026-06-24"
+compatibility_flags = ["nodejs_compat", "global_fetch_strictly_public"]
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+[images]
+binding = "IMAGES"
+
+[observability]
+enabled = true
+
+[[services]]
+binding = "WORKER_SELF_REFERENCE"
+service = "brownstone-web"
+
+# Use the [alias] block to handle problematic dependencies
+[alias]
+"critters" = "./empty-shim.js"
+"@opentelemetry/api" = "./empty-shim.js"
+"react-dom/server.browser" = "./empty-shim.js"
+"react-dom/server.edge" = "./empty-shim.js"

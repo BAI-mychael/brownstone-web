@@ -31,17 +31,20 @@ The following secrets must be configured in the Cloudflare Dashboard (**Workers 
 
 ## Development
 
-Run the local Wrangler dev server (mirrors the Cloudflare Workers runtime):
+Build and preview the Cloudflare Worker locally:
 
 ```bash
-npx wrangler dev
+npx opennextjs-cloudflare build
+npm run preview
+```
 
+## Cloudflare Workers Deployment
 
-## Cloudflare Pages Deployment
+This repository uses OpenNext to deploy to **Cloudflare Workers**. Configure the
+environment variables above in the `brownstone-web` Worker, authenticate Wrangler,
+then build and deploy:
 
-This repository is optimized for **Cloudflare Pages**.
-When connecting to Cloudflare:
-
-1. Select **Next.js** as the framework preset.
-2. Ensure the required environment variables (`NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`) are injected securely into the Cloudflare dashboard.
-3. The `@cloudflare/next-on-pages` adapter will automatically compile the Server Actions to run natively on Cloudflare's Edge V8 isolates.
+```bash
+npx opennextjs-cloudflare build
+npm run deploy
+```

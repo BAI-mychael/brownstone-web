@@ -2,6 +2,8 @@
 
 import { FormEvent, useState } from "react";
 import { submitLead } from "./actions/leads";
+import EnterpriseServicesModule from "../components/EnterpriseServicesModule";
+import { SecurityDebtCalculator } from "../components/SecurityDebtCalculator";
 
 interface Message {
   role: "user" | "assistant";
@@ -86,17 +88,14 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-neutral-50 font-sans text-neutral-700">
-      <nav className="flex justify-between items-center px-8 py-10 max-w-7xl mx-auto">
+
+      {/* ── NAVIGATION ── */}
+      <nav className="flex justify-between items-center px-8 py-6 max-w-7xl mx-auto">
         <div className="flex items-center">
           <img
-            src="/logo-banner.svg"
-            alt="Brownstone AI & Infrastructure"
-            className="hidden md:block h-20 w-auto transition-all duration-500 hover:brightness-110"
-          />
-          <img
-            src="/logo-mark.svg"
-            alt="B"
-            className="block md:hidden h-14 w-auto"
+            src="/brownstone-banner.png"
+            alt="Brownstone AI & Infrastructure LLC"
+            className="block h-auto w-56 sm:w-64 lg:w-72"
           />
         </div>
         <div className="hidden md:flex space-x-8 text-xs font-bold uppercase tracking-[0.3em] text-neutral-500">
@@ -110,6 +109,12 @@ export default function Home() {
             Infrastructure
           </a>
           <a
+            href="#services"
+            className="hover:text-neutral-900 transition"
+          >
+            Services
+          </a>
+          <a
             href="#audit"
             className="hover:text-neutral-900 transition border-b-2 border-neutral-900 pb-1"
           >
@@ -118,6 +123,7 @@ export default function Home() {
         </div>
       </nav>
 
+      {/* ── HERO ── */}
       <section className="max-w-7xl mx-auto px-8 py-20 grid lg:grid-cols-2 gap-16 items-center">
         <div>
           <h1 className="text-7xl font-bold leading-tight text-neutral-900 mb-8 tracking-tighter">
@@ -131,11 +137,15 @@ export default function Home() {
             proprietary AI in private vaults, keeping your data invisible to the
             public web.
           </p>
-          <button className="bg-neutral-900 text-white px-10 py-5 rounded-sm font-bold hover:bg-neutral-700 transition uppercase tracking-widest text-sm">
+          <a
+            href="#services"
+            className="inline-block bg-neutral-900 text-white px-10 py-5 rounded-sm font-bold hover:bg-neutral-700 transition uppercase tracking-widest text-sm"
+          >
             Explore the Vault
-          </button>
+          </a>
         </div>
 
+        {/* AI Chat Widget */}
         <div className="bg-white p-6 rounded-lg shadow-2xl border border-gray-100 flex flex-col min-h-[450px]">
           <div className="flex items-center justify-between mb-4 border-b pb-4">
             <div className="flex gap-2">
@@ -179,6 +189,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── SOLUTIONS ── */}
       <section id="solutions" className="max-w-7xl mx-auto px-8 py-24">
         <div className="text-center mb-20">
           <h2 className="text-sm font-bold uppercase tracking-[0.3em] text-amber-700 mb-4">
@@ -190,6 +201,7 @@ export default function Home() {
           </p>
         </div>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10 text-left">
+          {/* Card 1 */}
           <div className="group p-8 border border-gray-100 hover:border-amber-700 transition-all duration-500 bg-white shadow-sm hover:shadow-xl">
             <div className="w-12 h-12 bg-neutral-800 text-white flex items-center justify-center mb-6 group-hover:bg-amber-700 transition-colors">
               <svg
@@ -218,6 +230,7 @@ export default function Home() {
               <li>+ Compliance Management</li>
             </ul>
           </div>
+          {/* Card 2 */}
           <div className="group p-8 border border-gray-100 hover:border-amber-700 transition-all duration-500 bg-white shadow-sm hover:shadow-xl">
             <div className="w-12 h-12 bg-neutral-800 text-white flex items-center justify-center mb-6 group-hover:bg-amber-700 transition-colors">
               <svg
@@ -238,7 +251,7 @@ export default function Home() {
               Autonomous Ops
             </h3>
             <p className="text-gray-600 text-sm leading-relaxed mb-6">
-              Stop paying for "break-fix" cycles. Our Self-Healing IT uses AI to
+              Stop paying for &quot;break-fix&quot; cycles. Our Self-Healing IT uses AI to
               repair common issues before they hit the ticket queue.
             </p>
             <ul className="text-xs font-bold text-amber-700 space-y-2 uppercase tracking-widest">
@@ -246,6 +259,7 @@ export default function Home() {
               <li>+ Predictive RMM</li>
             </ul>
           </div>
+          {/* Card 3 */}
           <div className="group p-8 border border-gray-100 hover:border-amber-700 transition-all duration-500 bg-white shadow-sm hover:shadow-xl">
             <div className="w-12 h-12 bg-neutral-800 text-white flex items-center justify-center mb-6 group-hover:bg-amber-700 transition-colors">
               <svg
@@ -263,11 +277,11 @@ export default function Home() {
               </svg>
             </div>
             <h3 className="text-xl font-bold text-neutral-900 mb-4 uppercase tracking-wider">
-              Fractional CIO & AI Strategy
+              Fractional CIO &amp; AI Strategy
             </h3>
             <p className="text-gray-600 text-sm leading-relaxed mb-6">
               Technology is a line item; strategy is a multiplier. Our
-              Fractional CIO & AI Strategy services align your infrastructure
+              Fractional CIO &amp; AI Strategy services align your infrastructure
               with your growth roadmap.
             </p>
             <ul className="text-xs font-bold text-amber-700 space-y-2 uppercase tracking-widest">
@@ -278,6 +292,7 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── INFRASTRUCTURE / GHOST NETWORK ── */}
       <section id="infrastructure" className="bg-neutral-800 py-24 text-white">
         <div className="max-w-7xl mx-auto px-8 grid md:grid-cols-2 gap-20 items-center">
           <div className="text-left">
@@ -285,7 +300,7 @@ export default function Home() {
               The Ghost Network
             </h2>
             <p className="text-gray-400 leading-relaxed mb-8">
-              Under an **Option B Architecture**, we strip away public IP
+              Under an Option B Architecture, we strip away public IP
               addresses. Your data exists in a logically isolated environment,
               unreachable from the public internet.
             </p>
@@ -311,10 +326,17 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="bg-neutral-50 border-t border-b border-gray-100">
-        {/* <EnterpriseServicesModule /> */}
+      {/* ── ENTERPRISE SERVICES MODULE ── */}
+      <section id="services" className="bg-neutral-50 border-t border-b border-gray-100">
+        <EnterpriseServicesModule />
       </section>
 
+      {/* ── SECURITY DEBT / GOVERNANCE SCORE ── */}
+      <section className="max-w-7xl mx-auto py-10 px-8">
+        <SecurityDebtCalculator />
+      </section>
+
+      {/* ── AUDIT / CONTACT FORM ── */}
       <section id="audit" className="py-24 bg-white border-t border-gray-100">
         <div className="max-w-3xl mx-auto px-8 text-center">
           <h2 className="text-4xl font-bold text-neutral-900 mb-4 tracking-tighter uppercase">
@@ -454,9 +476,10 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── FOOTER ── */}
       <footer className="py-12 bg-gray-50 border-t border-gray-100 text-center">
         <p className="text-[10px] text-gray-400 uppercase tracking-[0.5em] font-bold">
-          © 2026 Brownstone AI & Infrastructure LLC. All Rights Reserved.
+          © 2026 Brownstone AI &amp; Infrastructure LLC. All Rights Reserved.
         </p>
       </footer>
     </div>
