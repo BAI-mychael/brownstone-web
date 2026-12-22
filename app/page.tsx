@@ -4,6 +4,8 @@ import { FormEvent, useState } from "react";
 import { submitLead } from "./actions/leads";
 import EnterpriseServicesModule from "../components/EnterpriseServicesModule";
 import { SecurityDebtCalculator } from "../components/SecurityDebtCalculator";
+import AIRoiCalculator from "../components/AIRoiCalculator";
+import AIOpportunityAssessment from "../components/AIOpportunityAssessment";
 
 interface Message {
   role: "user" | "assistant";
@@ -114,6 +116,9 @@ export default function Home() {
           >
             Services
           </a>
+          <a href="#ai-fit" className="hover:text-neutral-900 transition">
+            AI Fit
+          </a>
           <a
             href="#audit"
             className="hover:text-neutral-900 transition border-b-2 border-neutral-900 pb-1"
@@ -137,12 +142,20 @@ export default function Home() {
             proprietary AI in private vaults, keeping your data invisible to the
             public web.
           </p>
-          <a
-            href="#services"
-            className="inline-block bg-neutral-900 text-white px-10 py-5 rounded-sm font-bold hover:bg-neutral-700 transition uppercase tracking-widest text-sm"
-          >
-            Explore the Vault
-          </a>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="#services"
+              className="inline-block bg-neutral-900 text-white px-10 py-5 rounded-sm font-bold hover:bg-neutral-700 transition uppercase tracking-widest text-sm"
+            >
+              Explore the Vault
+            </a>
+            <a
+              href="#ai-fit"
+              className="inline-block border border-neutral-900 text-neutral-900 px-10 py-5 rounded-sm font-bold hover:bg-neutral-100 transition uppercase tracking-widest text-sm"
+            >
+              Find Your AI Fit
+            </a>
+          </div>
         </div>
 
         {/* AI Chat Widget */}
@@ -336,6 +349,39 @@ export default function Home() {
         <SecurityDebtCalculator />
       </section>
 
+      {/* ── AI OPPORTUNITY PLANNING ── */}
+      <section className="max-w-7xl mx-auto px-8 pb-12">
+        <div className="grid xl:grid-cols-2 gap-8">
+          <AIOpportunityAssessment />
+          <AIRoiCalculator />
+        </div>
+      </section>
+
+      {/* ── CONSULTATION REQUEST ── */}
+      <section className="max-w-7xl mx-auto px-8 pb-16">
+        <div className="bg-neutral-800 text-white p-8 md:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-amber-400 mb-3">
+              Take the next step
+            </p>
+            <h2 className="text-2xl font-bold mb-2">
+              Request a consultation
+            </h2>
+            <p className="text-sm leading-relaxed text-gray-300 max-w-2xl">
+              Share a preferred date and time in the form below. We&apos;ll
+              confirm availability; submitting a request does not book a
+              confirmed appointment.
+            </p>
+          </div>
+          <a
+            href="#audit"
+            className="shrink-0 bg-white text-neutral-900 px-7 py-4 font-bold uppercase tracking-widest text-xs hover:bg-amber-100 transition"
+          >
+            Request a time
+          </a>
+        </div>
+      </section>
+
       {/* ── AUDIT / CONTACT FORM ── */}
       <section id="audit" className="py-24 bg-white border-t border-gray-100">
         <div className="max-w-3xl mx-auto px-8 text-center">
@@ -343,9 +389,9 @@ export default function Home() {
             Request a Service Assessment
           </h2>
           <p className="text-gray-500 mb-12 text-base leading-relaxed">
-            Infrastructure audit, AI readiness review, or security assessment —
-            tell us what you need and a Fractional CIO will be in touch within
-            one business day.
+            Request an infrastructure audit, AI readiness review, or
+            consultation. Share your preferred date and time, and a Fractional
+            CIO will confirm availability within one business day.
           </p>
 
           {submitStatus === "success" ? (
